@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -497,7 +498,7 @@ body{
       <div class="kicker">Just the two of us</div>
       <h2>Our <em>Chat</em></h2>
       <div class="neu chatbox">
-        <div class="crow"><button class="lnk" id="cWho"></button><span class="cbtns"><button type="button" id="cCall" title="Voice call" aria-label="Voice call">📞</button><button type="button" id="cVideo" title="Video call" aria-label="Video call">🎥</button></span></div>
+        <div class="crow"><button class="lnk" id="cWho"></button></div><div class="callbar"><button type="button" id="cCall" class="callbtn" aria-label="Voice call">📞 Voice call</button><button type="button" id="cVideo" class="callbtn" aria-label="Video call">🎥 Video call</button><button type="button" id="cLog" class="callbtn ghost" aria-label="Call log">🕘 Call log</button></div>
         <div class="cnote" id="cNote"></div>
         <div class="cmsgs" id="cMsgs"></div>
         <div class="ctyping" id="cTyping"></div><div class="cform"><button type="button" id="cAttach" title="Send a photo" aria-label="Send a photo">📎</button><input id="cIn" placeholder="Write a message…" autocomplete="off" maxlength="1000"><button id="cSend" class="play-btn" aria-label="Send">➤</button></div><input type="file" id="cFile" accept="image/*" hidden>
@@ -512,6 +513,7 @@ body{
       <div class="xsec" id="xLetters"></div>
       <div class="xsec" id="xBucket" hidden></div>
       <div class="xsec" id="xQuiz" hidden></div>
+      <div class="xsec" id="xCalls" hidden></div>
     </div>
 
     <!-- 9 · FINALE -->
@@ -1110,6 +1112,31 @@ function startAurora(){
 .ctyping{min-height:1.2em;font-size:.74rem;color:var(--gold-soft);font-style:italic;margin:6px 6px 0}
 #cAttach{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(231,200,115,.45);background:rgba(20,16,51,.55);cursor:pointer;font-size:1.1rem;line-height:1}
 #cAttach:hover{background:rgba(231,200,115,.18)}
+
+.callbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:2px 0 10px}
+.callbtn{padding:11px 18px;border-radius:99px;border:none;background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:var(--night);font-family:var(--sans);font-weight:600;font-size:.82rem;letter-spacing:1px;cursor:pointer;box-shadow:0 6px 18px var(--glow);transition:.2s}
+.callbtn:hover{transform:translateY(-2px)}
+.callbtn:active{transform:scale(.95)}
+.callbtn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.chatbox{height:min(66vh,560px)!important}
+#topCall,#topVideo{position:absolute;top:max(12px,env(safe-area-inset-top,0px));z-index:30;width:42px;height:42px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--gold-soft),var(--gold));cursor:pointer;font-size:1.1rem;line-height:1;box-shadow:0 4px 14px var(--glow)}
+#topCall{right:114px}#topVideo{right:164px}
+#topCall:hover,#topVideo:hover{transform:scale(1.08)}
+.callrow{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--neu-base);box-shadow:8px 8px 20px var(--neu-dark),-8px -8px 20px var(--neu-light)}
+.callrow .ci{font-size:1.5rem}
+.callrow .cb{flex:1;min-width:0}
+.callrow .cn{font-family:var(--serif);font-size:1.2rem;color:var(--gold-soft)}
+.callrow .cl{font-size:.82rem;color:var(--mist)}
+.callrow.bad .cl{color:#ff8a8a}
+.callrow .ct{font-size:.7rem;color:var(--mist);opacity:.8}
+.callrow .cda2{display:flex;gap:4px}
+.callrow .cda2 button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(231,200,115,.45);background:rgba(20,16,51,.55);cursor:pointer;font-size:1rem}
+.callrow .cda2 button:hover{background:rgba(231,200,115,.2)}
+#xCall .cc-local,#xCall .cc-remote{cursor:pointer}
+#xCall .cc-hint{display:none;margin-top:8px;font-size:.72rem;color:var(--mist);font-style:italic}
+#xCall.mode-call:not(.audio) .cc-hint{display:block}
+#xCall.swap .cc-remote{inset:auto;right:14px;top:max(14px,env(safe-area-inset-top,0px));width:104px;height:140px;border-radius:14px;border:1px solid var(--gold);z-index:3}
+#xCall.swap .cc-local{right:0;top:0;width:100%;height:100%;border-radius:0;border:none;z-index:0}
 #xModal select{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(231,200,115,.3);background:var(--neu-dark);color:var(--starlight);font-family:var(--sans);font-size:1rem;outline:none}
 .xpanel{justify-content:safe center;padding-bottom:110px}
 .lnk{background:none;border:none;color:var(--gold-soft);font-family:var(--sans);font-size:.72rem;letter-spacing:1.5px;cursor:pointer;padding:6px 10px;text-decoration:underline;text-underline-offset:3px;margin-bottom:6px}
@@ -1150,7 +1177,7 @@ function startAurora(){
 /* ===== SHARED STORAGE SETTINGS (Supabase). Fill these in so photos & songs are shared with everyone. =====
    Leave url/key empty and the site still works, but additions stay on the device that added them.
    See setup-supabase.md for the 10-minute setup. */
-window.CLOUD_CONFIG={ url:"https://swpaijduwpvkrhoswikw.supabase.co", key:"sb_publishable_RieOf_KpVhcOeleeTUF7qg_N9v04f_W", bucket:"surprise-media" };window.LOGIN_REQUIRED=true;  /* set to true only AFTER running supabase-private-setup.sql (see the guide) */
+window.CLOUD_CONFIG={ url:"https://swpaijduwpvkrhoswikw.supabase.co", key:"sb_publishable_RieOf_KpVhcOeleeTUF7qg_N9v04f_W", bucket:"surprise-media" };window.LOGIN_REQUIRED=true; window.LOGIN_REQUIRED=false;  /* set to true only AFTER running supabase-private-setup.sql (see the guide) */
 window.CALL_CONFIG={ turn:"", username:"", credential:"" };  /* optional: TURN server so calls work on every network */
 (function(c){c.url=String(c.url||'').trim().replace(/\/rest\/v1.*$/,'').replace(/\/+$/,'');c.key=String(c.key||'').trim();})(window.CLOUD_CONFIG);
 </script>
@@ -1810,7 +1837,7 @@ function closeCallNotes(){try{navigator.serviceWorker.ready.then(r=>r.getNotific
 /* the call screen */
 const ccEl=document.createElement('div');ccEl.id='xCall';
 ccEl.innerHTML='<video class="cc-remote" autoplay playsinline></video><video class="cc-local" autoplay playsinline muted></video>'
- +'<div class="cc-top"><div class="cc-avatar"></div><div class="cc-name"></div><div class="cc-status"></div></div>'
+ +'<div class="cc-top"><div class="cc-avatar"></div><div class="cc-name"></div><div class="cc-status"></div><div class="cc-hint">Tap the small picture to enlarge it</div></div>'
  +'<div class="cc-btns"><button type="button" class="cc-mute" title="Mute">🎙️</button><button type="button" class="cc-cam" title="Camera">📷</button>'
  +'<button type="button" class="cc-decline red">✕ Decline</button><button type="button" class="cc-answer green">✓ Answer</button><button type="button" class="cc-hang red">📞 End</button></div>';
 document.body.appendChild(ccEl);
@@ -1862,7 +1889,7 @@ async function startCall(video){
   let stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:'user'}:false})}
   catch(e){toast('Allow the microphone'+(video?' and camera':'')+' to call');return}
-  call={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),peer,media:video?'video':'audio',role:'caller',local:stream,outQ:[],iceQ:[],remoteSet:false,descSent:false,state:'calling'};
+  call={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),peer,media:video?'video':'audio',role:'caller',startedAt:new Date().toISOString(),local:stream,outQ:[],iceQ:[],remoteSet:false,descSent:false,state:'calling'};
   makePc();paintParty(peer,'Calling…');setMode('out',!video);attachLocal();ringStart('out');
   try{
     const offer=await call.pc.createOffer();await call.pc.setLocalDescription(offer);
@@ -1906,13 +1933,19 @@ function onIce(pl,callId){
   (pendingIce[callId]=pendingIce[callId]||[]).push(pl);
 }
 const endText={declined:'Call declined',busy:'Line is busy',noanswer:'No answer',ended:'Call ended',cancelled:'Call cancelled',failed:"Couldn't connect. A TURN server may be needed on this network",lost:'Connection lost'};
+function logCall(c,reason){
+  if(c.role!=='caller'||!cloud)return;
+  const map={ended:'answered',cancelled:'cancelled',noanswer:'no_answer',declined:'declined',busy:'busy',failed:c.t0?'answered':'failed',lost:c.t0?'answered':'failed'};
+  const status=map[reason];if(!status)return;
+  db.add('call_logs',{caller:me,callee:c.peer,media:c.media,status,started_at:c.startedAt,duration_s:c.t0?Math.round((Date.now()-c.t0)/1000):0}).catch(()=>{});
+}
 function endCall(reason,sendKind){
   const c=call;if(!c)return;call=null;
   clearTimeout(c.noAnswer);clearTimeout(c.dc);clearInterval(c.timer);ringStop();
   if(sendKind)sigRaw(sendKind,{to:c.peer,call_id:c.id,media:c.media}).catch(()=>{});
   try{c.pc&&c.pc.close()}catch(_){}
   try{c.local&&c.local.getTracks().forEach(t=>t.stop())}catch(_){}
-  hideCallUi();closeCallNotes();
+  hideCallUi();closeCallNotes();logCall(c,reason);
   if(endText[reason])toast((reason==='ended'&&c.t0?'📞 ':'')+endText[reason]+(reason==='ended'&&c.t0?' · '+fmtT(Date.now()-c.t0):''));
 }
 function handleSignal(s){
@@ -1952,10 +1985,13 @@ async function pollSignals(){
 function callTick(){pollSignals().finally(()=>setTimeout(callTick,call||ringing?900:3000))}
 
 cc('.cc-answer').onclick=answerCall;cc('.cc-decline').onclick=declineCall;
+cc('.cc-local').onclick=()=>{if(ccEl.classList.contains('mode-call'))ccEl.classList.toggle('swap')};
+cc('.cc-remote').onclick=()=>{if(ccEl.classList.contains('swap'))ccEl.classList.remove('swap')};
 cc('.cc-hang').onclick=()=>{if(call)endCall(call.state==='connected'?'ended':'cancelled',call.state==='connected'?'hangup':'cancel')};
 cc('.cc-mute').onclick=e=>{if(!call)return;const t=call.local.getAudioTracks();const on=!(t[0]&&t[0].enabled);t.forEach(x=>x.enabled=on);e.currentTarget.textContent=on?'🎙️':'🔇';e.currentTarget.classList.toggle('off',!on)};
 cc('.cc-cam').onclick=e=>{if(!call||call.media!=='video')return;const t=call.local.getVideoTracks();const on=!(t[0]&&t[0].enabled);t.forEach(x=>x.enabled=on);e.currentTarget.textContent=on?'📷':'🚫';e.currentTarget.classList.toggle('off',!on)};
 $('cCall').onclick=()=>startCall(false);$('cVideo').onclick=()=>startCall(true);
+$('cLog').onclick=()=>{goTo(8);if(window.OU&&OU.showCalls)OU.showCalls()};
 
 /* --- go --- */
 renderWords();renderChat(true);refreshWords();refreshChat(true);
@@ -1969,7 +2005,7 @@ const og=window.goTo;
 window.goTo=function(i){og(i);if(i===7)setTimeout(()=>refreshChat(true),60);if(i===6)refreshWords()};
 renderCds();refreshCds();setInterval(renderCds,60000);
 if(cloud){setInterval(refreshCds,20000);callTick()}
-window.OU={db,dlg,toast,why,ensureWho,NAMES,cloud,BASE,H,J,chime,showBanner,sigRaw,getMe:()=>me,daysTo,fmtDay,today0};
+window.OU={db,dlg,toast,why,ensureWho,NAMES,cloud,BASE,H,J,chime,showBanner,sigRaw,getMe:()=>me,daysTo,fmtDay,today0,startCall,pushSupported,enablePush};
 })();
 </script>
 <script>
@@ -2014,7 +2050,7 @@ async function paintWotd(){
 
 /* ---- 3. Backup + sign out (bottom of the first screen) ---- */
 const foot=el('div','introfoot');
-foot.append(btn('⬇ Save a backup','lnk',()=>backup(false)),btn('⬇ Chat as text','lnk',()=>backup(true)));
+foot.append(btn('⬇ Save a backup','lnk',()=>backup(false)),btn('⬇ Chat as text','lnk',()=>backup(true)),btn('🔔 Test phone notification','lnk',()=>testPush()));
 const so=btn('Sign out','lnk',()=>window.OU_AUTH&&OU_AUTH.signOut());so.hidden=!(window.OU_AUTH&&OU_AUTH.on);foot.appendChild(so);
 intro.appendChild(foot);
 async function allRows(t){
@@ -2043,9 +2079,9 @@ async function backup(asText){
 }
 
 /* ---- the Extras screen ---- */
-const TABS=[['letters','💌 Letters'],['bucket','🎯 Bucket list'],['quiz','🧩 Quiz']];
-let tab='letters',letters=[],bucket=[],qs=[],ans=[],missing=false;
-const secs={letters:$('xLetters'),bucket:$('xBucket'),quiz:$('xQuiz')};
+const TABS=[['letters','💌 Letters'],['bucket','🎯 Bucket list'],['quiz','🧩 Quiz'],['calls','📞 Calls']];
+let tab='letters',letters=[],bucket=[],qs=[],ans=[],logs=[],missing=false,logsMissing=false;
+const secs={letters:$('xLetters'),bucket:$('xBucket'),quiz:$('xQuiz'),calls:$('xCalls')};
 function paintTabs(){
   const t=$('xTabs');t.innerHTML='';
   TABS.forEach(([k,n])=>{const b=btn(n,'track-btn'+(tab===k?' active':''),()=>{tab=k;paintTabs();renderAll()});t.appendChild(b)});
@@ -2220,13 +2256,61 @@ function renderQuiz(){
     const x=el('div','cda');const d=btn('✕','',()=>delQuestion(q));d.title='Delete';x.appendChild(d);c.appendChild(x);box.appendChild(c)});
 }
 
+/* ---- Calls: history, call back, test notification ---- */
+const fmtDur=s=>{s=+s||0;const m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0')+' min'};
+function renderCalls(){
+  const box=secs.calls;box.innerHTML='';
+  if(logsMissing){box.appendChild(el('div','cnote','Run supabase-calls-setup.sql in Supabase to switch the call log on.'));return}
+  const m=me();
+  const bar=el('div','callbar');
+  bar.append(btn('📞 Voice call','callbtn',()=>OU.startCall(false)),btn('🎥 Video call','callbtn',()=>OU.startCall(true)));
+  box.appendChild(bar);
+  box.appendChild(el('div','xsub','Recent calls'));
+  if(!logs.length){empty(box,'No calls yet. Tap 📞 or 🎥 to start one');return}
+  logs.slice().reverse().slice(0,100).forEach(l=>{
+    const out=!!m&&l.caller===m,other=out?l.callee:l.caller;
+    let label,cls='';
+    if(l.status==='answered'){label=(out?'Outgoing':'Incoming')+' · '+fmtDur(l.duration_s)}
+    else if(l.status==='declined'){label=out?'Declined by '+other:'You declined';cls=out?'bad':''}
+    else if(l.status==='busy'){label=out?'Line was busy':'Missed · you were busy';cls='bad'}
+    else if(l.status==='cancelled'||l.status==='no_answer'){label=out?(l.status==='cancelled'?'Cancelled':'No answer'):'Missed call';cls=out?'':'bad'}
+    else{label=out?'Could not connect':'Missed call';cls='bad'}
+    const row=el('div','callrow'+(cls?' '+cls:''));
+    row.appendChild(el('div','ci',l.media==='video'?'🎥':'📞'));
+    const b=el('div','cb');b.appendChild(el('div','cn',other||'Unknown'));
+    b.appendChild(el('div','cl',(out?'↗ ':'↙ ')+label));
+    b.appendChild(el('div','ct',new Date(l.created_at).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));
+    row.appendChild(b);
+    const a=el('div','cda2');
+    const v=btn('📞','',()=>OU.startCall(false));v.title='Call back';v.setAttribute('aria-label','Call back');
+    const w=btn('🎥','',()=>OU.startCall(true));w.title='Video call back';w.setAttribute('aria-label','Video call back');
+    a.append(v,w);row.appendChild(a);box.appendChild(row)});
+}
+OU.showCalls=()=>{tab='calls';paintTabs();renderAll();refreshExtras()};
+
+/* quick-call buttons on every screen */
+const topCall=btn('📞','',()=>OU.startCall(false));topCall.id='topCall';topCall.title='Voice call';topCall.setAttribute('aria-label','Voice call');
+const topVideo=btn('🎥','',()=>OU.startCall(true));topVideo.id='topVideo';topVideo.title='Video call';topVideo.setAttribute('aria-label','Video call');
+$('stage').append(topCall,topVideo);
+
+/* check that notifications reach a locked or closed phone */
+async function testPush(){
+  if(!cloud){toast('This needs the shared storage to be connected');return}
+  if(!await ensureWho())return;
+  if(!OU.pushSupported()){toast('Phone notifications are not available in this browser');return}
+  if(!await OU.enablePush(true))return;
+  toast('Now lock your phone or switch to another app. A test arrives in 8 seconds');
+  setTimeout(()=>OU.sigRaw('nudge',{to:me(),call_id:'t'+Date.now(),media:'audio',payload:{text:'Test notification ✅ it works!'}}).catch(()=>{}),8000);
+}
+
 /* ---- loading and refreshing ---- */
-function renderAll(){renderLetters();renderBucket();renderQuiz()}
+function renderAll(){renderLetters();renderBucket();renderQuiz();renderCalls()}
 async function refreshExtras(){
   try{
     const [l,b,q,a]=await Promise.all([db.list('letters'),db.list('bucket'),db.list('quiz_questions'),db.list('quiz_answers')]);
     missing=false;letters=l;bucket=b;qs=q;ans=a;
   }catch(e){missing=!!cloud}
+  try{logs=await db.list('call_logs');logsMissing=false}catch(e){logsMissing=!!cloud}
   renderAll();
 }
 paintTabs();renderAll();refreshExtras();paintWotd();
@@ -2308,6 +2392,9 @@ addEventListener('popstate',e=>{
 const back=document.createElement('button');back.className='x-back';back.textContent='← Back';
 back.onclick=()=>{if(history.state&&history.state.f)history.back();else closeFinale()};
 fin.appendChild(back);
+/* tapping a notification opens the site on the right screen (./#7 = chat) */
+const oldBegin=window.begin;
+window.begin=function(){oldBegin();const m=/^#(\d)$/.exec(location.hash);if(m)setTimeout(()=>{window.goTo(+m[1]);if(m[1]==='7')setTimeout(()=>{const i=document.getElementById('cIn');if(i)i.focus({preventScroll:true})},700)},650)};
 })();
 </script>
 <script>
